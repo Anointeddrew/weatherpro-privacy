@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Privacy Policy – WeatherPro.NG</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --sky: #0a1628;
+      --mid: #0e2244;
+      --accent: #4fa3e0;
+      --soft: #a8d4f5;
+      --text: #e8f4fd;
+      --muted: #7aafc8;
+      --card: rgba(255,255,255,0.05);
+      --border: rgba(79,163,224,0.2);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--sky);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.8;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Atmospheric background */
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%;
+      left: -20%;
+      width: 80vw;
+      height: 80vw;
+      background: radial-gradient(circle, rgba(79,163,224,0.08) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    body::after {
+      content: '';
+      position: fixed;
+      bottom: -30%;
+      right: -10%;
+      width: 60vw;
+      height: 60vw;
+      background: radial-gradient(circle, rgba(30,80,160,0.12) 0%, transparent 65%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header {
+      position: relative;
+      z-index: 1;
+      padding: 60px 24px 40px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .logo-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--accent), #1a5fa8);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+
+    .logo-text {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      color: var(--soft);
+      letter-spacing: 0.5px;
+    }
+
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      letter-spacing: 0.5px;
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .intro-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      margin-bottom: 48px;
+      backdrop-filter: blur(10px);
+    }
+
+    .intro-card p {
+      color: var(--soft);
+      font-size: 1rem;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.35rem;
+      font-weight: 400;
+      color: var(--accent);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 20px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    p {
+      color: #c5dff0;
+      font-size: 0.97rem;
+      margin-bottom: 12px;
+    }
+
+    ul {
+      list-style: none;
+      padding-left: 0;
+      margin-bottom: 12px;
+    }
+
+    ul li {
+      color: #c5dff0;
+      font-size: 0.97rem;
+      padding: 6px 0 6px 20px;
+      position: relative;
+    }
+
+    ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      opacity: 0.6;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 40px 0;
+    }
+
+    .contact-card {
+      background: linear-gradient(135deg, rgba(79,163,224,0.1), rgba(26,95,168,0.08));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 28px 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .contact-card a {
+      color: var(--accent);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(79,163,224,0.3);
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .contact-card a:hover {
+      color: var(--soft);
+      border-color: var(--soft);
+    }
+
+    footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      padding: 24px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 600px) {
+      .intro-card, .contact-card { padding: 20px; }
+      main { padding: 32px 16px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-mark">
+      <div class="logo-icon">🌤</div>
+      <span class="logo-text">WeatherPro.NG</span>
+    </div>
+    <h1>Privacy Policy</h1>
+    <p class="subtitle">Last updated: May 7, 2026</p>
+  </header>
+
+  <main>
+
+    <div class="intro-card">
+      <p>WeatherPro.NG is committed to protecting your privacy. This Privacy Policy explains how our application handles information when you use our weather forecasting service. We encourage you to read this document carefully.</p>
+    </div>
+
+    <section>
+      <h2>About WeatherPro.NG</h2>
+      <p>WeatherPro.NG is a weather forecasting application that provides users with current weather conditions and a 4-day weather forecast. The app does not require user registration or login to function.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2>Information We Collect</h2>
+      <p>WeatherPro.NG collects minimal information necessary to deliver accurate weather forecasts:</p>
+      <ul>
+        <li><strong>Location Data:</strong> With your permission, the app accesses your device's location to provide weather information relevant to your area. This data is used solely to fetch weather data and is not stored or transmitted to our servers.</li>
+        <li><strong>Manual Location Input:</strong> You may also manually enter a city or region name to get weather information without sharing your device location.</li>
+      </ul>
+      <p>We do not collect, store, or process any personal identification information such as your name, email address, phone number, or account credentials.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2>How We Use Information</h2>
+      <p>Any location data accessed by WeatherPro.NG is used exclusively to:</p>
+      <ul>
+        <li>Retrieve current weather conditions for your location</li>
+        <li>Display a 4-day weather forecast for your area</li>
+      </ul>
+      <p>Location data is sent directly to our weather data provider (e.g., OpenWeatherMap or similar service) to fetch forecast results. It is not stored on our servers or shared with any third party for marketing or advertising purposes.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2>Third-Party Services</h2>
+      <p>WeatherPro.NG uses third-party weather APIs to retrieve forecast data. These services may receive your approximate location in order to return relevant weather results. We recommend reviewing the privacy policies of these providers:</p>
+      <ul>
+        <li>OpenWeatherMap – openweathermap.org/privacy-policy</li>
+      </ul>
+      <p>We do not display third-party advertisements within the app.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2>Data Storage & Security</h2>
+      <p>WeatherPro.NG does not maintain any user accounts or databases. No personal data is stored on our servers. Weather data fetched by the app is displayed in real time and is not retained beyond your active session.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2>Children's Privacy</h2>
+      <p>WeatherPro.NG does not knowingly collect any personal information from children under the age of 13. Since the app requires no registration or login, no personal data is collected from any user regardless of age.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2>Your Permissions</h2>
+      <p>The app may request the following device permission:</p>
+      <ul>
+        <li><strong>Location (optional):</strong> Used only to auto-detect your city for weather lookup. You can deny this permission and still use the app by entering a location manually.</li>
+      </ul>
+      <p>You can revoke location permission at any time through your device settings.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <section>
+      <h2>Changes to This Policy</h2>
+      <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated date at the top. We encourage you to review this page periodically.</p>
+    </section>
+
+    <div class="divider"></div>
+
+    <div class="contact-card">
+      <h2>Contact Us</h2>
+      <p>If you have any questions or concerns about this Privacy Policy, please contact us at:</p>
+      <p><strong>App:</strong> WeatherPro.NG<br/>
+      <strong>Email:</strong> <a href="mailto:support@weatherpro.ng">support@weatherpro.ng</a></p>
+    </div>
+
+  </main>
+
+  <footer>
+    &copy; 2026 WeatherPro.NG. All rights reserved.
+  </footer>
+
+</body>
+</html>
